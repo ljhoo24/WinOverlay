@@ -60,6 +60,8 @@
                            IsVisible="{Binding SystemVisible}"
                            Foreground="#E0C7F9CC"
                            FontSize="13" />
+                <TextBlock Text="{Binding PlayerText}" IsVisible="{Binding PlayerVisible}"
+                           Foreground="#FFB8E5FF" FontSize="13" />
                 <ItemsControl ItemsSource="{Binding TimerLines}"
                               IsVisible="{Binding TimerVisible}">
                     <ItemsControl.ItemTemplate>

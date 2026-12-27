@@ -57,6 +57,9 @@ public enum TimerMode
 
 public sealed class TimerInstance
 {
+    public bool PausePlayer { get; set; }
+    public bool FadePlayer { get; set; }
+
     public string Id { get; set; } = System.Guid.NewGuid().ToString("N");
 
     public string Label { get; set; } = string.Empty;
@@ -72,6 +75,7 @@ public sealed class TimerInstance
 
 public sealed class TimerSettings
 {
+    public bool ShowPlayer { get; set; }
     public bool Enabled { get; set; } = false;
 
     public bool SoundEnabled { get; set; } = true;

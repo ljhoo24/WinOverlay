@@ -122,6 +122,7 @@ public sealed class TimerService : IDisposable
     private readonly Dictionary<string, TimerRuntime> _runtimes = new();
 
     public event EventHandler? Changed;
+    public event Action? PlayerPauseRequested;
 
     public TimerService(ClockService clock, IAlarmService alarm, AppSettings settings)
     {
@@ -217,6 +218,8 @@ public sealed class TimerService : IDisposable
         }
 
         Changed?.Invoke(this, EventArgs.Empty);
+
+        if (toFire.Any(rt => rt.Spec.PausePlayer)) PlayerPauseRequested?.Invoke();
 
         foreach (var rt in toFire)
         {

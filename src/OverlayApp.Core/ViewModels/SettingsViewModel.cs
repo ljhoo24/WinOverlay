@@ -76,6 +76,9 @@ public sealed partial class SettingsViewModel : ObservableObject
     private bool _timerSoundEnabled;
 
     [ObservableProperty]
+    private bool _showPlayer;
+
+    [ObservableProperty]
     private string _timerStatus = "정지됨";
 
     [ObservableProperty]
@@ -197,6 +200,7 @@ public sealed partial class SettingsViewModel : ObservableObject
 
         _timerEnabled = _settings.Timer.Enabled;
         _timerSoundEnabled = _settings.Timer.SoundEnabled;
+        _showPlayer = _settings.Timer.ShowPlayer;
 
         _systemEnabled = _settings.System.Enabled;
         _showMemory = _settings.System.ShowMemory;
@@ -495,6 +499,12 @@ public sealed partial class SettingsViewModel : ObservableObject
     {
         _settings.Timer.Enabled = value;
         _overlay.RefreshTimerVisibility();
+        Persist();
+    }
+
+    partial void OnShowPlayerChanged(bool value)
+    {
+        _settings.Timer.ShowPlayer = value;
         Persist();
     }
 

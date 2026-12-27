@@ -155,6 +155,11 @@
                                   OnContent="타이머 오버레이 표시"
                                   OffContent="타이머 오버레이 숨김" />
 
+                    <StackPanel Spacing="4">
+                        <CheckBox Content="VideoPlayer 재생 정보와 종료 시각 표시" IsChecked="{Binding ShowPlayer}" />
+                        <TextBlock Text="플레이어의 재생 도구 → 외부 앱 연동에서 WinOverlay를 켜세요. 영상 이름은 표시되지 않습니다."
+                                   TextWrapping="Wrap" FontSize="12" Opacity="0.75" />
+                    </StackPanel>
                     <CheckBox Content="알람 시 소리 재생" IsChecked="{Binding TimerSoundEnabled}" />
 
                     <StackPanel Orientation="Horizontal" Spacing="8">
@@ -181,6 +186,9 @@
                                                     CommandParameter="{Binding}" />
                                         </Grid>
 
+                                        <CheckBox Content="종료 시 VideoPlayer 일시정지" IsChecked="{Binding PausePlayer}" />
+                                        <CheckBox Margin="24,0,0,0" Content="마지막 30초 동안 음량 줄이기"
+                                                  IsEnabled="{Binding PausePlayer}" IsChecked="{Binding FadePlayer}" />
                                         <RadioButton GroupName="{Binding Id}"
                                                      Content="분 타이머"
                                                      IsChecked="{Binding ModeDuration}" />

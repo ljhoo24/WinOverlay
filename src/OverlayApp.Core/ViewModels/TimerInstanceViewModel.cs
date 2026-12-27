@@ -9,6 +9,15 @@ public sealed partial class TimerInstanceViewModel : ObservableObject
     public string Id { get; }
 
     [ObservableProperty]
+    private bool _pausePlayer;
+
+    [ObservableProperty]
+    private bool _fadePlayer;
+
+    partial void OnPausePlayerChanged(bool value) => Changed?.Invoke(this, EventArgs.Empty);
+    partial void OnFadePlayerChanged(bool value) => Changed?.Invoke(this, EventArgs.Empty);
+
+    [ObservableProperty]
     private string _label = string.Empty;
 
     [ObservableProperty]
@@ -31,6 +40,8 @@ public sealed partial class TimerInstanceViewModel : ObservableObject
     public TimerInstanceViewModel(TimerInstance source)
     {
         Id = source.Id;
+        _pausePlayer = source.PausePlayer;
+        _fadePlayer = source.FadePlayer;
         _label = source.Label;
         _modeDuration = source.Mode == TimerMode.Duration;
         _modeClockTime = source.Mode == TimerMode.ClockTime;
@@ -42,6 +53,8 @@ public sealed partial class TimerInstanceViewModel : ObservableObject
     public TimerInstance ToModel() => new()
     {
         Id = Id,
+        PausePlayer = PausePlayer,
+        FadePlayer = FadePlayer,
         Label = Label ?? string.Empty,
         Mode = ModeClockTime ? TimerMode.ClockTime : TimerMode.Duration,
         DurationMinutes = System.Math.Max(0, DurationMinutes),

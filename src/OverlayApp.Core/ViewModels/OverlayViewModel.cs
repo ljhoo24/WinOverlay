@@ -16,6 +16,13 @@ public sealed partial class OverlayViewModel : ObservableObject, IDisposable
     private readonly TimerService _timerService;
     private readonly SystemMetricsUpdater _systemUpdater;
     private readonly AppSettings _settings;
+    private readonly VideoPlayerClient _player = new();
+
+    [ObservableProperty]
+    private string _playerText = string.Empty;
+
+    [ObservableProperty]
+    private bool _playerVisible;
 
     [ObservableProperty]
     private string _timeText = string.Empty;
@@ -72,6 +79,7 @@ public sealed partial class OverlayViewModel : ObservableObject, IDisposable
         _clockService.Tick += OnTick;
         _weatherUpdater.Updated += OnWeatherUpdated;
         _timerService.Changed += OnTimerChanged;
+        _timerService.PlayerPauseRequested += _player.Pause;
         _systemUpdater.Updated += OnSystemUpdated;
         UpdateTime();
         UpdateWorldClocks();
@@ -98,10 +106,12 @@ public sealed partial class OverlayViewModel : ObservableObject, IDisposable
         _controller.SetClickThrough(!value);
     }
 
-    private void OnTick(object? sender, EventArgs e)
+    private async void OnTick(object? sender, EventArgs e)
     {
         UpdateTime();
         UpdateWorldClocks();
+        PlayerText = await _player.UpdateAsync(_settings.Timer.ShowPlayer, _timerService.Runtimes, Use24Hour);
+        PlayerVisible = PlayerText.Length > 0;
     }
 
     private void OnWeatherUpdated(object? sender, EventArgs e) => UpdateCityWeatherDisplay();
@@ -271,6 +281,7 @@ public sealed partial class OverlayViewModel : ObservableObject, IDisposable
         _clockService.Tick -= OnTick;
         _weatherUpdater.Updated -= OnWeatherUpdated;
         _timerService.Changed -= OnTimerChanged;
+        _timerService.PlayerPauseRequested -= _player.Pause;
         _systemUpdater.Updated -= OnSystemUpdated;
     }
 }
